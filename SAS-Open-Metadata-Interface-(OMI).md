@@ -25,7 +25,7 @@ Monkey Patching in Scala is done with the [Dynamic](https://www.scala-lang.org/a
 * EachMethod
 * GetMethod
 
-An implicit class is used to automatically bind these methods so that shorthand DSL commands can be performed directly on the metadata repository in the [omi](https://github.com/tkaszuba/sas-omi/blob/master/omi/omi.scala) object. Like so:
+An implicit class is used to automatically bind these methods so that shorthand DSL commands can be performed directly on the metadata repository by the [omi](https://github.com/tkaszuba/sas-omi/blob/master/omi/omi.scala) object. Like so:
 ```scala
 val repo = use("TEST_REPO")
 
@@ -39,4 +39,6 @@ The methods _something2_, _something3_ and _Job_ are dynamically added (monkey p
 A good introduction to Dynamic typing in Scala is [here](http://hacking-scala.org/post/49051516694/introduction-to-type-dynamic). If your background is in Ruby and are more used to [method_missing](https://www.leighhalliday.com/ruby-metaprogramming-method-missing) then this is a good [intro](https://www.tapad.com/news/engineering-blog/scala-for-rubyists).
 
 ## Conclusion
-The scala solution had a tenfold increase in speed when reading metadata as compared to jRuby version 1.9.3. It seems that monkey patching in jRuby is a very expensive operation. These issues might be resolved with the newest version of jRuby but either way if performance is a factor and monkey patching is required I would stay clear of jRuby.  
+Monkey Patching in scala is straightforward and very easy to work with. It feels more thought through than in ruby where monkey_patching can be very dangerous since it can overload existing methods. The ability to also override operators make scala a natural choice for DSL applications.  
+
+Performance wise the scala solution had a tenfold increase in speed when reading metadata as compared to the jRuby 1.9.3. It seems that monkey patching in jRuby is a very expensive operation. These issues might be resolved with the newest version of jRuby but either way if performance is a factor and monkey patching is required I would stay clear of jRuby.  
