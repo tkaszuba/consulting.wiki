@@ -1,1 +1,1 @@
-Java certification I did back at the beginning of my programming career.
+Java certification I did back in 2004 when java was still owned by SUN.
