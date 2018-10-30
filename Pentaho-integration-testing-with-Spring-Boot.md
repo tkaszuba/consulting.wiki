@@ -8,7 +8,7 @@ There are several ways to integrate Pentaho with Spring.
 The first attempt at integration was to tightly couple and embed it with spring natively. This seemed like a good idea at the time but it turned out this was a lost cause. 
 
 ### Singletons
-The major reason being is that PDI libraries use a lot of pure java singletons and as everyone knows Spring hates pure java singletons because they can't be managed within a configuration context. To embed PDI it was necessary to rewrite a lot of the core PDI code making the classes non static. 
+The major reason being is that PDI libraries use a lot of pure java singletons and as everyone knows Spring hates pure java singletons because they can't be managed within a spring context. To embed PDI it was necessary to rewrite a lot of the core PDI code making the classes non static. 
 
 ### Environment variables
 PDI variable expansion uses environment variables in the background. For a unit test, it means that tests can't be run in parallel. Not sure why the developers decided to go this route but since the code is rather old I am guessing that it was a choice of convenience at the time.
