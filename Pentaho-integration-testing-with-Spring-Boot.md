@@ -27,6 +27,7 @@ Accessing the carte server requires an HTTP client. Creating an HTTP Request/Res
 
 ### Unit Tests
 #### Carte Servers
-Having the HTTP client is enough to access the Carte server and start ETL jobs or transformations but when running integration tests we need to guarantee that the required Carte servers are up before trying to run integration tests through SpringBootTest. 
+Having the HTTP client is enough to access the Carte server and start ETL jobs or transformations but when running integration tests we need to guarantee that the required Carte servers are up before trying to run integration tests through SpringBootTest else they'll be an external dependency to start the Carte servers before running any sort of unit tests. Bootstrapping Carte with Spring Boot Tests requires a launcher that runs carte.sh to start up the servers. Having the launcher is enough but it's not really viable to bring up and tear down the Carte server for each test as this is too time intensive. The best way is to bring up a Carte server at the time of loading the configuration context and then tear it down at the end of the tests. The way to do this is to proceed the initialisation method of the launcher with the `PostConstruct`
+annotation. The `PostConstruct` fits in really well to a unit testing framework and gets called right after a spring context is loaded. The same goes for `PreDestroy` for teardown.
 
 #### Composition
