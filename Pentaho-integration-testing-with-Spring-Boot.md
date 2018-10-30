@@ -5,7 +5,7 @@ During any serious Enterprise Application development sooner or later it become 
 There are several ways to integrate Pentaho with Spring. 
 
 ## Embedding
-The first attempt at integration was to embed it with spring natively. This seemed like a good idea at the time but it turned out this was a lost cause. 
+The first attempt at integration was to tightly couple and embed it with spring natively. This seemed like a good idea at the time but it turned out this was a lost cause. 
 
 ### Singletons
 The major reason being is that PDI libraries use a lot of pure java singletons and as everyone knows Spring hates pure java singletons because they can't be managed within a configuration context. To embed PDI it was necessary to rewrite a lot of the core PDI code making the classes non static. 
@@ -20,4 +20,13 @@ Embedding PDI requires libraries to be included in the POM. This will grow the P
 PDI uses Karaf to manage plugin and library loading which greatly increases the startup time. Embedding PDI means that this facility is unavailable greatly slowing the startup time.  
 
 ## Microservices
-The good news is that there is an easy solution to the above problems. PDI comes with a built in REST API microservice running on a jetty web server called [Carte](https://help.pentaho.com/Documentation/8.1/Developer_Center/REST_API/Carte).
+The good news is that there is an easy solution to the above problems. PDI comes with a built in REST API microservice running on a jetty web server called [Carte](https://help.pentaho.com/Documentation/8.1/Developer_Center/REST_API/Carte). Having a loosely coupled web service allows easy configuration management for different environments as each carte server can be run on different ports, quick load times, no library dependencies in spring and PDI handling of variable expansion or singletons are no longer a pain. 
+
+### HTTP Client
+Accessing the carte server requires an HTTP client. Creating an HTTP Request/Response object is trivial and there are many good examples on the web so it won't be discussed here. There are limited authorization options available in Carte so if security is of concern then some work might be in order to put it behind a reverse proxy. The Carte API provides a request in an XML format which allows logging from PDI to be seamlessly integrated into spring boot. Overrides to kettle properties can also be provided through URL GET parameters so it is very flexible and configurable. 
+
+### Unit Tests
+#### Carte Servers
+Having the HTTP client is enough to access the Carte server and start ETL jobs or transformations but when running integration tests we need to guarantee that the required Carte servers are up before trying to run integration tests through SpringBootTest. 
+
+#### Composition
