@@ -18,3 +18,5 @@ Embedding PDI requires libraries to be included in the POM. This will grow the P
 
 ### Load time
 PDI uses Karaf to manage plugin and library loading which greatly increases the startup time. Embedding PDI means that this facility is unavailable greatly slowing the startup time.  
+
+## Microservices
