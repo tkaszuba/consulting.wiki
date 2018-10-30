@@ -20,4 +20,4 @@ Embedding PDI requires libraries to be included in the POM. This will grow the P
 PDI uses Karaf to manage plugin and library loading which greatly increases the startup time. Embedding PDI means that this facility is unavailable greatly slowing the startup time.  
 
 ## Microservices
-The good news is that there is an easy solution to the above problems. PDI comes with a built in REST API microservice running on a jetty web server called Carte.
+The good news is that there is an easy solution to the above problems. PDI comes with a built in REST API microservice running on a jetty web server called [Carte](https://help.pentaho.com/Documentation/8.1/Developer_Center/REST_API/Carte).
